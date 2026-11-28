@@ -1784,7 +1784,7 @@ class _CreateShelfSheetState extends State<CreateShelfSheet> {
               subtitle: Text(
                 _visibility == ShelfVisibility.private
                     ? 'Private shelves keep activity private.'
-                    : 'Your preference is saved; posting arrives later.',
+                    : 'Friends see books you add to this shelf in their Circle.',
               ),
             ),
             const SizedBox(height: 14),

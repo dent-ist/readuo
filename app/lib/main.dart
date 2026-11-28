@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
@@ -96,6 +99,20 @@ class _ReaduoAppState extends State<ReaduoApp> {
           );
   }
 
+  /// Sends crashes to Crashlytics in release builds only. Reporting must never
+  /// stop the app from starting.
+  Future<void> _enableCrashReporting() async {
+    try {
+      final crashlytics = FirebaseCrashlytics.instance;
+      await crashlytics.setCrashlyticsCollectionEnabled(kReleaseMode);
+      FlutterError.onError = crashlytics.recordFlutterFatalError;
+      PlatformDispatcher.instance.onError = (error, stack) {
+        crashlytics.recordError(error, stack, fatal: true);
+        return true;
+      };
+    } catch (_) {}
+  }
+
   Future<_AppServices> _initializeServices() async {
     if (Firebase.apps.isEmpty) {
       if (kIsWeb) {
@@ -115,6 +132,7 @@ class _ReaduoAppState extends State<ReaduoApp> {
         );
       } else {
         await Firebase.initializeApp();
+        await _enableCrashReporting();
       }
     }
     if (!kIsWeb) {

@@ -356,23 +356,6 @@ class _LoginActions extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: dense ? 6 : ReaduoSpacing.small),
-        Semantics(
-          button: true,
-          enabled: false,
-          label: 'Apple sign-in is not available yet. iOS setup is deferred.',
-          child: ExcludeSemantics(
-            child: FilledButton.icon(
-              key: const Key('apple-sign-in-button'),
-              onPressed: null,
-              icon: const Icon(Icons.apple, size: 20),
-              label: const Text('Apple sign-in coming later'),
-              style: FilledButton.styleFrom(
-                minimumSize: Size.fromHeight(dense ? 44 : 52),
-              ),
-            ),
-          ),
-        ),
         SizedBox(height: dense ? 6 : ReaduoSpacing.medium),
         Text(
           'Sign-in is required for personal and public browsing.',

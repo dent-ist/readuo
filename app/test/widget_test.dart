@@ -21,19 +21,14 @@ import 'package:readuo/widgets/readuo_bottom_navigation.dart';
 
 void main() {
   setUp(useMemoryPreferences);
-  testWidgets('shows Google auth and defers Apple setup', (tester) async {
+  testWidgets('shows Google auth only', (tester) async {
     final auth = FakeAuthService();
     await tester.pumpWidget(ReaduoApp(authService: auth));
     await tester.pumpAndSettle();
 
     expect(find.text('Continue with Google'), findsOneWidget);
-    expect(find.text('Apple sign-in coming later'), findsOneWidget);
-    expect(
-      tester
-          .widget<FilledButton>(find.byKey(const Key('apple-sign-in-button')))
-          .onPressed,
-      isNull,
-    );
+    expect(find.textContaining('Apple'), findsNothing);
+    expect(find.byKey(const Key('apple-sign-in-button')), findsNothing);
     expect(find.byType(TextField), findsNothing);
   });
 
