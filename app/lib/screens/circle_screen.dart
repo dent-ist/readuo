@@ -1017,7 +1017,7 @@ class _CircleScreenState extends State<CircleScreen> {
                     const Icon(Icons.sync_problem_rounded, size: 20),
                     const SizedBox(width: 10),
                     const Expanded(
-                      child: Text('Some Circle updates could not be loaded.'),
+                      child: Text('Some updates from your friends could not be loaded. Pull down to try again.'),
                     ),
                     TextButton(onPressed: _restart, child: const Text('Retry')),
                   ],

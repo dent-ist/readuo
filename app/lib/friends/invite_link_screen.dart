@@ -89,7 +89,7 @@ class _InviteLinkScreenState extends State<InviteLinkScreen> {
                                   ),
                                 ),
                               ),
-                          child: const Text('Enter a friend’s code'),
+                          child: const Text('Enter a friend code'),
                         ),
                       ],
                     ),

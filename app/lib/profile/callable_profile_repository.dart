@@ -74,7 +74,7 @@ class CallableProfileRepository implements ProfileRepository {
       throw ProfileFailure(
         error.code == 'permission-denied' || error.code == 'unauthenticated'
             ? 'This account is unavailable. Sign in again.'
-            : 'Your profile could not finish syncing. Your draft is retained; retry to recover.',
+            : 'Your profile was not fully saved. Your changes are kept. Try again.',
       );
     } finally {
       _saving = false;

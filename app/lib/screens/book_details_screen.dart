@@ -224,7 +224,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     if (createdAt == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('This saved edition is still syncing. Try again.'),
+          content: Text('This book is still being saved. Wait a moment, then try again.'),
         ),
       );
       return;

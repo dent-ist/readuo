@@ -1,4 +1,5 @@
 import 'manual_book_flow.dart';
+import 'public_shelf_confirmation.dart';
 import '../widgets/generated_book_cover.dart';
 import '../widgets/book_cover_image.dart';
 import 'package:flutter/material.dart';
@@ -780,6 +781,10 @@ class _ShelfSettingsScreenState extends State<ShelfSettingsScreen> {
       );
       if (confirmed != true || !mounted) return;
     }
+    if (visibility == ShelfVisibility.public &&
+        _visibility != ShelfVisibility.public) {
+      if (!await confirmPublicShelf(context) || !mounted) return;
+    }
     setState(() {
       _visibility = visibility;
       if (visibility == ShelfVisibility.private) {
@@ -890,7 +895,7 @@ class _ShelfSettingsScreenState extends State<ShelfSettingsScreen> {
                       subtitle: Text(switch (visibility) {
                         ShelfVisibility.friends => 'Your accepted friends',
                         ShelfVisibility.private => 'Only you',
-                        ShelfVisibility.public => 'Any signed-in Readuo user',
+                        ShelfVisibility.public => 'Anyone who uses Readuo, including strangers',
                       }),
                     ),
                 ],

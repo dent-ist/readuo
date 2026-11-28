@@ -228,7 +228,7 @@ class _FirstBookOnboardingScreenState extends State<FirstBookOnboardingScreen> {
             Text('Your library starts here'),
             SizedBox(height: 4),
             Text(
-              'Connect with friends whenever you’re ready.',
+              'Add a book to get started.',
               style: TextStyle(
                 color: ReaduoColors.muted,
                 fontSize: 13,

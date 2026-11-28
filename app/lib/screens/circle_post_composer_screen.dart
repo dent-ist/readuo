@@ -863,7 +863,7 @@ class _CircleBookAttachmentScreenState
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return const Center(
-              child: Text('Your library could not be loaded.'),
+              child: Text('Your books are safe, but your library could not be loaded. Check your connection and try again.'),
             );
           }
           if (!snapshot.hasData) {

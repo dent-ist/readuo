@@ -484,7 +484,7 @@ class InviteFriendScreen extends StatelessWidget {
     Clipboard.setData(ClipboardData(text: profile.formattedInviteCode));
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Invite code copied.')));
+      ..showSnackBar(const SnackBar(content: Text('Friend code copied. Send it to a friend to paste under Friends.')));
   }
 
   Future<void> _share(BuildContext context) async {
@@ -607,7 +607,7 @@ class InviteFriendScreen extends StatelessWidget {
             const SizedBox(height: 24),
             TextButton(
               onPressed: () => _openEnterCode(context, repository, user.uid),
-              child: const Text("Enter a friend's code instead"),
+              child: const Text('Enter a friend code instead'),
             ),
           ],
         ),

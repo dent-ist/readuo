@@ -134,7 +134,7 @@ class FirebaseProfileRepository implements ProfileRepository {
       if (!committed) {
         if (authChanged) {
           throw const ProfileFailure(
-            'Your profile could not finish syncing. Reopen your profile and retry; your photo has been retained.',
+            'Your profile was not fully saved. Your photo is kept. Open your profile and try again.',
           );
         }
         if (uploaded != null) {

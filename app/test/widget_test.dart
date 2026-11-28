@@ -838,6 +838,9 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('settings-visibility-public')));
     await tester.pumpAndSettle();
+    expect(find.text('Make this shelf public?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('confirm-public-shelf-button')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings-auto-share-switch')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

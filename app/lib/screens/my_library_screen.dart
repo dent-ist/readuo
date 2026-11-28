@@ -1,4 +1,5 @@
 import '../widgets/book_cover_image.dart';
+import 'public_shelf_confirmation.dart';
 import '../widgets/generated_book_cover.dart';
 import '../widgets/library_search_result.dart';
 import 'package:flutter/material.dart';
@@ -1643,11 +1644,17 @@ class _CreateShelfSheetState extends State<CreateShelfSheet> {
     super.dispose();
   }
 
-  void _setVisibility(ShelfVisibility visibility) => setState(() {
-    _visibility = visibility;
-    if (visibility == ShelfVisibility.private) _autoShareActivity = false;
-    _error = null;
-  });
+  Future<void> _setVisibility(ShelfVisibility visibility) async {
+    if (visibility == ShelfVisibility.public &&
+        _visibility != ShelfVisibility.public) {
+      if (!await confirmPublicShelf(context) || !mounted) return;
+    }
+    setState(() {
+      _visibility = visibility;
+      if (visibility == ShelfVisibility.private) _autoShareActivity = false;
+      _error = null;
+    });
+  }
 
   Future<void> _save() async {
     final input = CreateShelfInput(
