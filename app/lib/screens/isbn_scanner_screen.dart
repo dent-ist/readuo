@@ -1285,7 +1285,11 @@ class _IsbnScannerScreenState extends State<IsbnScannerScreen> {
                 onCode: (value) => _handleDetection(value, generation),
               );
     return _CameraChrome(
-      title: 'Scan a book',
+      title:
+          _stage == _ScanStage.manualIsbn ||
+              _stageBeforeLookup == _ScanStage.manualIsbn
+          ? 'Enter ISBN'
+          : 'Scan a book',
       onClose: _saving ? null : _done,
       camera: scanner,
       footer: Column(
@@ -1502,18 +1506,18 @@ class _IsbnScannerScreenState extends State<IsbnScannerScreen> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              TextButton(
-                onPressed: _saving
-                    ? null
-                    : () => _resetBookDraft(nextStage: _ScanStage.manualIsbn),
-                child: const Text('Enter ISBN'),
-              ),
-              TextButton(
-                onPressed: _saving || widget.onSearchCatalogue == null
-                    ? null
-                    : _openCatalogue,
-                child: const Text('Search books'),
-              ),
+              if (_stageBeforeLookup != _ScanStage.manualIsbn)
+                TextButton(
+                  onPressed: _saving
+                      ? null
+                      : () => _resetBookDraft(nextStage: _ScanStage.manualIsbn),
+                  child: const Text('Enter ISBN'),
+                ),
+              if (widget.onSearchCatalogue != null)
+                TextButton(
+                  onPressed: _saving ? null : _openCatalogue,
+                  child: const Text('Search books'),
+                ),
             ],
           ),
         ],

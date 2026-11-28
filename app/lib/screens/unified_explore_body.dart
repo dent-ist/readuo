@@ -349,12 +349,17 @@ class _ExploreBookRow extends StatelessWidget {
                       'explore-profile-${first.collection.friend.uid}',
                     ),
                     onTap: () => onOpenProfile(first),
-                    child: Tooltip(
-                      message:
-                          'View ${first.collection.friend.displayName} profile',
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: _ExploreAvatar(copy: first),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
+                      child: Center(
+                        child: Tooltip(
+                          message:
+                              'View ${first.collection.friend.displayName} profile',
+                          child: _ExploreAvatar(copy: first),
+                        ),
                       ),
                     ),
                   ),
@@ -430,10 +435,18 @@ class _ExploreBookRow extends StatelessWidget {
                       key: ValueKey('explore-copy-${copy.id}'),
                       leading: InkWell(
                         onTap: () => onOpenProfile(copy),
-                        child: Tooltip(
-                          message:
-                              'View ${copy.collection.friend.displayName} profile',
-                          child: _ExploreAvatar(copy: copy),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          child: Center(
+                            child: Tooltip(
+                              message:
+                                  'View ${copy.collection.friend.displayName} profile',
+                              child: _ExploreAvatar(copy: copy),
+                            ),
+                          ),
                         ),
                       ),
                       title: Text(

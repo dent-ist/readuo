@@ -301,8 +301,8 @@ class _NotificationSettingsScreenState
                         Semantics(
                           label: _label(type),
                           child: SizedBox(
-                            width: 54,
-                            height: 34,
+                            width: 66,
+                            height: 48,
                             child: FittedBox(
                               child: Switch(
                                 value: snapshot.data!.enabled(type),
