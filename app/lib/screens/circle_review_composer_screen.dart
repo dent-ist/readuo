@@ -1,4 +1,5 @@
 import '../widgets/book_cover_image.dart';
+import '../features/error_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -74,7 +75,7 @@ class _CircleReviewComposerScreenState
       setState(() => _rating = draft.rating);
     } catch (error) {
       if (_current(ownerId, generation)) {
-        setState(() => _error = error.toString());
+        setState(() => _error = userMessage(error));
       }
     } finally {
       if (_current(ownerId, generation)) setState(() => _loading = false);
@@ -134,7 +135,7 @@ class _CircleReviewComposerScreenState
         if (_current(ownerId, generation) &&
             writeGeneration == _writeGeneration &&
             !_submitting) {
-          setState(() => _error = error.toString());
+          setState(() => _error = userMessage(error));
         }
       });
     }
@@ -172,7 +173,7 @@ class _CircleReviewComposerScreenState
       if (_current(ownerId, generation)) {
         setState(() {
           _submitting = false;
-          _error = error.toString();
+          _error = userMessage(error);
         });
       }
     }
@@ -222,7 +223,7 @@ class _CircleReviewComposerScreenState
       if (_current(ownerId, generation)) {
         setState(() {
           _submitting = false;
-          _error = error.toString();
+          _error = userMessage(error);
         });
       }
     }

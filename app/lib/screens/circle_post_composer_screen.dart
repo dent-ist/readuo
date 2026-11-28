@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../features/error_text.dart';
 import '../widgets/book_cover_image.dart';
 import 'dart:async';
 
@@ -99,7 +100,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
       if (draft.photoPath != null) await _restorePhoto(draft.photoPath!);
     } catch (error) {
       if (_isCurrent(ownerId, generation)) {
-        setState(() => _error = error.toString());
+        setState(() => _error = userMessage(error));
       }
     } finally {
       if (_isCurrent(ownerId, generation)) {
@@ -157,7 +158,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
         if (_isCurrent(ownerId, lifecycleGeneration) &&
             writeGeneration == _draftWriteGeneration &&
             !_submitting) {
-          setState(() => _error = error.toString());
+          setState(() => _error = userMessage(error));
         }
       });
     }
@@ -250,7 +251,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
       setState(() => _photoBytes = bytes);
     } catch (error) {
       if (mounted && _photoPath == path) {
-        setState(() => _error = error.toString());
+        setState(() => _error = userMessage(error));
       }
     }
   }
@@ -336,7 +337,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
         });
       }
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) setState(() => _error = userMessage(error));
     } finally {
       if (mounted) setState(() => _uploadingPhoto = false);
     }
@@ -362,7 +363,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
       try {
         await widget.photoRepository.delete(path);
       } catch (error) {
-        if (mounted) setState(() => _error = error.toString());
+        if (mounted) setState(() => _error = userMessage(error));
       }
     }
     _scheduleDraftSave();
@@ -418,7 +419,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
       if (_isCurrent(ownerId, generation)) {
         setState(() {
           _submitting = false;
-          _error = error.toString();
+          _error = userMessage(error);
         });
       }
     }
@@ -475,7 +476,7 @@ class _CirclePostComposerScreenState extends State<CirclePostComposerScreen> {
       if (_isCurrent(ownerId, generation)) {
         setState(() {
           _submitting = false;
-          _error = error.toString();
+          _error = userMessage(error);
         });
       }
     }

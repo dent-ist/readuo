@@ -1,4 +1,5 @@
 import '../widgets/book_information.dart';
+import '../features/error_text.dart';
 import '../widgets/book_cover_image.dart';
 import '../widgets/generated_book_cover.dart';
 import 'package:flutter/material.dart';
@@ -307,7 +308,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(error.toString())));
+      ).showSnackBar(SnackBar(content: Text(userMessage(error))));
     }
   }
 
@@ -1213,7 +1214,7 @@ class _OwnershipControl extends StatelessWidget {
         style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       ),
       subtitle: const Text(
-        'Turn off to hide this book from discovery.',
+        'Turn off if you do not own it. It will not show up when others look for books to borrow.',
         style: TextStyle(fontSize: 12, height: 1.4, color: ReaduoColors.muted),
       ),
       secondary: saving

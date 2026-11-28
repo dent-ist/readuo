@@ -77,7 +77,7 @@ Future<void> runLibraryAdditionChecks(
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('library-add-book-button')));
     await tester.pumpAndSettle();
-    for (final label in ['Scan barcode', 'Search catalogue', 'Add manually']) {
+    for (final label in ['Scan ISBN', 'Search catalogue', 'Add manually']) {
       expect(find.text(label).hitTestable(), findsOneWidget);
     }
   }

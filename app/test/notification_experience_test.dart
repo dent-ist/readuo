@@ -468,7 +468,7 @@ Future<void> runNotificationExperienceChecks(
   if (capture != null) await capture('shelf-round-book-plus');
   await tester.tap(find.byKey(const Key('add-book-button')));
   await tester.pumpAndSettle();
-  expect(find.text('Scan barcode'), findsOneWidget);
+  expect(find.text('Scan ISBN'), findsOneWidget);
   expect(find.byKey(const Key('shelf-manual-choice')), findsOneWidget);
   if (capture != null) await capture('shelf-round-speed-dial');
   await tester.tap(find.byTooltip('Close add book menu').last);

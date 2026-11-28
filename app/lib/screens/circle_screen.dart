@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../features/error_text.dart';
 import '../widgets/generated_book_cover.dart';
 import '../widgets/circle_book_metadata.dart';
 import '../widgets/book_information.dart';
@@ -745,7 +746,7 @@ class _CircleScreenState extends State<CircleScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(error.toString())));
+      ).showSnackBar(SnackBar(content: Text(userMessage(error))));
     }
   }
 
@@ -857,7 +858,7 @@ class _CircleScreenState extends State<CircleScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(error.toString())));
+      ).showSnackBar(SnackBar(content: Text(userMessage(error))));
     }
   }
 
@@ -2378,7 +2379,13 @@ String _relativeTime(DateTime date) {
   if (difference.inHours < 1) return '${difference.inMinutes}m';
   if (difference.inDays < 1) return '${difference.inHours}h';
   if (difference.inDays < 7) return '${difference.inDays}d';
-  return '${date.month}/${date.day}/${date.year}';
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+  final sameYear = date.year == DateTime.now().year;
+  final day = '${months[date.month - 1]} ${date.day}';
+  return sameYear ? day : '$day, ${date.year}';
 }
 
 Future<void> showCircleReportOptions(

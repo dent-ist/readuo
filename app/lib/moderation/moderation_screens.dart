@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import '../features/error_text.dart';
 import 'package:flutter/material.dart';
 
 import '../circle/photo_repository.dart';
@@ -143,7 +144,7 @@ class _ReportScreenState extends State<ReportScreen> {
     } catch (error) {
       if (mounted)
         setState(() {
-          _error = error.toString();
+          _error = userMessage(error);
           _busy = false;
         });
     }
@@ -306,7 +307,7 @@ class _ModerationScreenState extends State<ModerationScreen> {
       if (mounted)
         setState(() {
           _reports.clear();
-          _error = error.toString();
+          _error = userMessage(error);
         });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -417,7 +418,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
       if (mounted)
         setState(() {
           _busy = false;
-          _error = error.toString();
+          _error = userMessage(error);
         });
     }
   }

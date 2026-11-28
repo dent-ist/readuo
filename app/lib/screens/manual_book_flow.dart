@@ -719,7 +719,7 @@ class _ManualBookFlowState extends State<ManualBookFlow> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
-                          'ISBN-10 is normalized to ISBN-13. Without an ISBN, a unique entry is created. Similar titles are never silently merged.',
+                          'An ISBN is the 10- or 13-digit number under the barcode. If your book has none, it is saved as its own entry. Similar titles are never merged without asking.',
                           style: TextStyle(fontSize: 13, height: 1.5),
                         ),
                       ),

@@ -14,7 +14,7 @@ extension ShelfVisibilityDetails on ShelfVisibility {
   String get description => switch (this) {
     ShelfVisibility.friends => 'Visible to your accepted friends.',
     ShelfVisibility.private => 'Visible only to you.',
-    ShelfVisibility.public => 'Visible to signed-in Readuo readers.',
+    ShelfVisibility.public => 'Visible to every signed-in Readuo reader, including people you are not friends with.',
   };
 }
 

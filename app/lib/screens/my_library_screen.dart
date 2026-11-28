@@ -187,7 +187,7 @@ class _MyLibraryScreenState extends State<MyLibraryScreen>
               Text('Add books', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 12),
               for (final option in [
-                ('scan', 'Scan barcode', Icons.document_scanner_outlined),
+                ('scan', 'Scan ISBN', Icons.document_scanner_outlined),
                 ('catalogue', 'Search catalogue', Icons.search_rounded),
                 ('manual', 'Add manually', Icons.edit_note_rounded),
               ])
