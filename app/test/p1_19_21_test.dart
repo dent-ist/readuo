@@ -142,6 +142,16 @@ void main() {
     expect(notifications, 0);
     controller.dispose();
   });
+
+  test('install referrer yields an invite code only for a valid invite', () {
+    expect(inviteCodeFromReferrer('invite=ABC123'), 'ABC123');
+    expect(inviteCodeFromReferrer('utm_source=x&invite=ABC123'), 'ABC123');
+    expect(inviteCodeFromReferrer('invite=abc123'), isNull);
+    expect(inviteCodeFromReferrer('invite=ABC12'), isNull);
+    expect(inviteCodeFromReferrer('utm_source=google-play'), isNull);
+    expect(inviteCodeFromReferrer(null), isNull);
+  });
+
   test(
     'invite parser accepts only the verified host and strict six-character path',
     () {

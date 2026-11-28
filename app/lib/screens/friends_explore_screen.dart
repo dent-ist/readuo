@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import '../widgets/book_cover_image.dart';
 import '../widgets/readuo_section_tabs.dart';
 import 'dart:async';
@@ -921,6 +922,9 @@ class _PublicReaderProfileScreenState extends State<PublicReaderProfileScreen> {
         recipient: reader,
         inviteCode: reader.inviteCode,
       );
+      if (outcome == SendRequestOutcome.sent) {
+        ReaduoAnalytics.friendRequestSent();
+      }
       message = switch (outcome) {
         SendRequestOutcome.sent => 'Friend request sent for approval.',
         SendRequestOutcome.alreadyFriend => 'You’re already friends.',

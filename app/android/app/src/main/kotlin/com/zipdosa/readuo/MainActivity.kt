@@ -13,6 +13,8 @@ import io.flutter.plugin.common.EventChannel
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import com.android.installreferrer.api.InstallReferrerClient
+import com.android.installreferrer.api.InstallReferrerStateListener
 
 class MainActivity : FlutterActivity() {
     private var inviteChannel: MethodChannel? = null
@@ -24,6 +26,32 @@ class MainActivity : FlutterActivity() {
         if (intent.action == Intent.ACTION_VIEW) {
             pendingInvite = intent.dataString
             inviteChannel?.invokeMethod("openInvite", pendingInvite)
+        }
+    }
+
+    /** Replies with the Play install referrer string, or null when unavailable. */
+    private fun readInstallReferrer(result: MethodChannel.Result) {
+        var replied = false
+        fun reply(value: String?) {
+            if (replied) return
+            replied = true
+            result.success(value)
+        }
+        try {
+            val client = InstallReferrerClient.newBuilder(this).build()
+            client.startConnection(object : InstallReferrerStateListener {
+                override fun onInstallReferrerSetupFinished(responseCode: Int) {
+                    var referrer: String? = null
+                    if (responseCode == InstallReferrerClient.InstallReferrerResponse.OK) {
+                        try { referrer = client.installReferrer.installReferrer } catch (_: Exception) {}
+                    }
+                    try { client.endConnection() } catch (_: Exception) {}
+                    reply(referrer)
+                }
+                override fun onInstallReferrerServiceDisconnected() { reply(null) }
+            })
+        } catch (_: Exception) {
+            reply(null)
         }
     }
 
@@ -66,6 +94,8 @@ class MainActivity : FlutterActivity() {
                 if (call.method == "initialInvite") {
                     result.success(pendingInvite)
                     pendingInvite = null
+                } else if (call.method == "installReferrer") {
+                    readInstallReferrer(result)
                 } else {
                     result.notImplemented()
                 }

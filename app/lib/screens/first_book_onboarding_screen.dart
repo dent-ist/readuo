@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../analytics/readuo_analytics.dart';
 import 'package:flutter/material.dart';
 
 import '../library/book.dart';
@@ -176,6 +177,7 @@ class _FirstBookOnboardingScreenState extends State<FirstBookOnboardingScreen> {
     });
     try {
       await widget.onboardingRepository.completeFirstBook(widget.ownerId);
+      ReaduoAnalytics.firstBookStep('completed');
       if (mounted) widget.onFinished();
     } on OnboardingFailure catch (error) {
       if (mounted) setState(() => _error = error.message);
@@ -199,6 +201,7 @@ class _FirstBookOnboardingScreenState extends State<FirstBookOnboardingScreen> {
     });
     try {
       await widget.onboardingRepository.skipFirstBook(widget.ownerId);
+      ReaduoAnalytics.firstBookStep('skipped');
       if (mounted) widget.onFinished();
     } on OnboardingFailure catch (error) {
       if (mounted) setState(() => _error = error.message);

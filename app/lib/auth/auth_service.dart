@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -135,6 +136,7 @@ class FirebaseAuthService implements AuthService {
         await user.updateDisplayName(null);
         await user.reload();
       }
+      ReaduoAnalytics.signedIn();
       return AuthSignInResult(isNewUser: isNewUser);
     } on GoogleSignInException catch (error) {
       if (error.code == GoogleSignInExceptionCode.canceled ||

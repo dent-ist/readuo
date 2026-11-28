@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import '../widgets/book_information.dart';
 import '../widgets/book_cover_image.dart';
 import '../widgets/generated_book_cover.dart';
@@ -494,6 +495,7 @@ class InviteFriendScreen extends StatelessWidget {
               'Join me on Readuo: ${inviteLink(profile.inviteCode)}\nFriend code: ${profile.formattedInviteCode}. Send a request to connect.',
         ),
       );
+      ReaduoAnalytics.inviteShared();
     } catch (_) {
       if (context.mounted)
         ScaffoldMessenger.of(context).showSnackBar(
@@ -908,6 +910,9 @@ class _RequestPreviewScreenState extends State<RequestPreviewScreen> {
         recipient: profile,
         inviteCode: widget.code,
       );
+      if (outcome == SendRequestOutcome.sent) {
+        ReaduoAnalytics.friendRequestSent();
+      }
       if (!mounted) return;
       setState(() {
         _status = switch (outcome) {
@@ -1243,6 +1248,7 @@ class _IncomingRequestCardState extends State<_IncomingRequestCard> {
           userId: widget.userId,
           request: widget.request,
         );
+        ReaduoAnalytics.friendRequestAccepted();
       } else {
         await widget.repository.declineRequest(
           userId: widget.userId,

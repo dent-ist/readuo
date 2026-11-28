@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -167,6 +168,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       await _draft.clear();
       if (!mounted || !_draft.active) return;
       await widget.authService.updateDisplayName(name);
+      ReaduoAnalytics.profileCompleted();
     } catch (error) {
       if (mounted)
         setState(

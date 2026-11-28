@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'dart:ui' show PlatformDispatcher;
 
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -11,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import 'analytics/readuo_analytics.dart';
 import 'auth/auth_gate.dart';
 import 'auth/auth_service.dart';
 import 'circle/circle_repository.dart';
@@ -113,6 +115,16 @@ class _ReaduoAppState extends State<ReaduoApp> {
     } catch (_) {}
   }
 
+  /// Funnel analytics run in release builds only, without advertising IDs
+  /// (see AndroidManifest.xml). Failure must never stop the app starting.
+  Future<void> _enableAnalytics() async {
+    try {
+      final analytics = FirebaseAnalytics.instance;
+      await analytics.setAnalyticsCollectionEnabled(kReleaseMode);
+      ReaduoAnalytics.sink = FirebaseAnalyticsSink(analytics);
+    } catch (_) {}
+  }
+
   Future<_AppServices> _initializeServices() async {
     if (Firebase.apps.isEmpty) {
       if (kIsWeb) {
@@ -133,6 +145,7 @@ class _ReaduoAppState extends State<ReaduoApp> {
       } else {
         await Firebase.initializeApp();
         await _enableCrashReporting();
+        await _enableAnalytics();
       }
     }
     if (!kIsWeb) {

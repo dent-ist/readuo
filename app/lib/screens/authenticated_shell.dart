@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../analytics/readuo_analytics.dart';
 import '../features/account_service_retry.dart';
 import '../library/manual_book_draft.dart';
 import '../profile/profile_photo_draft.dart';
@@ -353,6 +354,7 @@ class _AuthenticatedShellState extends State<AuthenticatedShell>
         return;
       }
       features.invites.consume(code);
+      ReaduoAnalytics.inviteOpened(features.invites.pendingSource);
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
           builder: (_) => InviteLinkScreen(

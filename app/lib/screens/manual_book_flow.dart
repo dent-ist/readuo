@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../analytics/readuo_analytics.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/services.dart';
@@ -448,6 +449,7 @@ class _ManualBookFlowState extends State<ManualBookFlow> {
           description: _description.text,
         ),
       );
+      ReaduoAnalytics.bookAdded('manual');
       await _clearDraft();
       if (!mounted) return;
       if (enterAnother) {

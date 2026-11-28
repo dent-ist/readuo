@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -1172,6 +1173,7 @@ class _CatalogueConfirmationScreenState
               .toString(),
         ),
       );
+      ReaduoAnalytics.bookAdded('catalogue');
       if (mounted) Navigator.of(context).pop(shelf);
     } on BookFailure catch (error) {
       if (mounted) setState(() => _saveError = error.message);

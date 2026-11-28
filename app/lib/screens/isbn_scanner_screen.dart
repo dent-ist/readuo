@@ -1,4 +1,5 @@
 import '../widgets/readuo_image_cache.dart';
+import '../analytics/readuo_analytics.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -1034,6 +1035,7 @@ class _IsbnScannerScreenState extends State<IsbnScannerScreen> {
               .toString(),
         ),
       );
+      ReaduoAnalytics.bookAdded('isbn');
       if (!mounted || !_sessionActive) return;
       _lastSavedShelf = shelf;
       if (scanAnother) {
